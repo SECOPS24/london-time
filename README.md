@@ -1,2 +1,7 @@
-# london-time
-A single-page web app that shows the current time and date in London (Europe/London), updating every second. Supports light and dark mode.
+# London Time
+
+Single-page app showing the current time in London (Europe/London).
+
+Open index.html in a browser, or run: python3 -m http.server 8080
+
+Test: node test.mjs

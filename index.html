@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>London Time</title>
+  <style>
+    :root { --bg: #f5f5f7; --fg: #1d1d1f; --muted: #6e6e73; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #1d1d1f; --fg: #f5f5f7; --muted: #a1a1a6; }
+    }
+    :root[data-theme="dark"] { --bg: #1d1d1f; --fg: #f5f5f7; --muted: #a1a1a6; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      background: var(--bg); color: var(--fg);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 0 16px; box-sizing: border-box;
+    }
+    h1 { font-size: 1rem; font-weight: 500; color: var(--muted); margin: 0; letter-spacing: .08em; text-transform: uppercase; }
+    #time { font-size: clamp(3rem, 14vw, 7rem); font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+    #date { font-size: 1.1rem; color: var(--muted); margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>London, UK</h1>
+  <p id="time" aria-live="off">--:--:--</p>
+  <p id="date"></p>
+  <script>
+    const TZ = 'Europe/London';
+    const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const dateFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+    function render(now = new Date()) {
+      document.getElementById('time').textContent = timeFmt.format(now);
+      document.getElementById('date').textContent = dateFmt.format(now);
+    }
+
+    render();
+    setInterval(render, 1000);
+  </script>
+</body>
+</html>
